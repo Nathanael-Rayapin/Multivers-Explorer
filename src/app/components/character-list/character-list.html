@@ -1,0 +1,11 @@
+<div class="character-list-container flex flex-col gap-y-4">
+    <div class="character-header">
+        @let info = page().info;
+        <p>{{ info.count }} characters found · Page 1 of {{ info.pages }}</p>
+    </div>
+    <div class="character-grid grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4 xl:grid-cols-4">
+        @for (character of page().results; track character.id) {
+            <app-character-card (click)="selectCharacter(character)" [characterInfos]="character"></app-character-card>
+        }
+    </div>
+</div>

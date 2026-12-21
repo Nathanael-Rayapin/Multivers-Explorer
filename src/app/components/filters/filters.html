@@ -1,0 +1,11 @@
+<div class="filters-container flex items-center gap-x-3">
+    @for (filter of statusFilters; track filter) {
+        <button 
+        [class.active]="isFilterActive(filter)" 
+        type="button" 
+        class="filter-btn px-4"
+        (click)="selectFilter(filter)">
+            {{filter}}
+        </button>
+    }
+</div>

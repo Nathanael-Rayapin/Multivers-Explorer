@@ -1,0 +1,36 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+:root {
+    color-scheme: dark;
+    --background: #080e17;
+    --panel: #111a27;
+    --panel-raised: #182333;
+    --border: #243142;
+    --foreground: #f4f8fc;
+    --muted: #93a4b8;
+    --accent: #67e8f9;
+    --accent-foreground: #071218;
+    --alive: #86efac;
+    --dead: #fda4af;
+    --unknown: #cbd5e1;
+    --radius: 0.9rem;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Geist, system-ui, sans-serif;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 0.1rem);
+}
+
+.card:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow: 0 12px 36px -22px rgb(34 211 238 / 45%);
+}

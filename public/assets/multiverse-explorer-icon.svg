@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">Icône Multiverse Explorer</title>
+  <rect x="4" y="4" width="72" height="72" rx="20" fill="#67E8F9" fill-opacity=".1" stroke="#67E8F9" stroke-opacity=".22"/>
+  <path d="M40 18 44.7 33.3 60 38l-15.3 4.7L40 58l-4.7-15.3L20 38l15.3-4.7L40 18Z" stroke="#67E8F9" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m58 16 1.8 5.2L65 23l-5.2 1.8L58 30l-1.8-5.2L51 23l5.2-1.8L58 16Z" stroke="#67E8F9" stroke-width="2" stroke-linejoin="round"/>
+</svg>

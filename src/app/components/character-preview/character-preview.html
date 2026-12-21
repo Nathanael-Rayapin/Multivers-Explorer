@@ -1,0 +1,42 @@
+<aside class="character-preview-container sticky top-4 flex flex-col gap-y-5 p-5" [style.--glow]="glowColor()"
+    aria-label="Selected character">
+
+    <div class="preview-top relative h-[220px] rounded-2xl">
+        <img [src]="character().image" alt="" class="preview-avatar rounded-full">
+        <span
+            class="preview-badge absolute bottom-3 left-3 z-10 rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider">
+            Field profile
+        </span>
+    </div>
+
+    <div class="flex flex-col gap-y-1">
+        <div class="flex items-start justify-between gap-x-3">
+            <h2 class="min-w-0 text-xl font-semibold text-white">{{ character().name }}</h2>
+            <p class="flex shrink-0 items-center gap-x-1.5 pt-1.5 text-xs font-medium capitalize"
+                [class]="statusColor()">
+                <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                {{ character().status }}
+            </p>
+        </div>
+        <p class="text-sm text-slate-400">{{ speciesLabel() }}</p>
+    </div>
+
+    <dl class="preview-details flex flex-col px-4">
+        @for (detail of details(); track detail.label) {
+        <div class="preview-detail-row flex flex-col gap-y-1 py-3">
+            <dt class="text-[10px] font-medium uppercase tracking-wider text-slate-400">{{ detail.label }}</dt>
+            <dd class="text-sm text-white first-letter:uppercase">{{ detail.value }}</dd>
+        </div>
+        }
+    </dl>
+
+    <button type="button"
+        class="favorite-cta flex w-full items-center justify-center gap-x-2 rounded-xl py-3 text-sm font-semibold">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        Add to favorites
+    </button>
+</aside>

@@ -1,0 +1,32 @@
+<div class="character-card-container h-[258px] sm:h-[274px]" [style.--glow]="glowColor()">
+    <div class="character-card-top">
+        <button type="button"
+            class="favorite-btn absolute top-3 right-3 z-10 flex size-8 items-center justify-center rounded-full"
+            aria-label="Add to favorites">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+        </button>
+
+        <div class="character-avatar rounded-full">
+            <img [src]="characterInfos().image" alt="" class="rounded-full">
+        </div>
+
+        <span class="character-id absolute bottom-3 left-3 z-10 rounded-full px-2.5 py-1 text-[11px] font-medium">
+            {{ formattedId() }}
+        </span>
+    </div>
+
+    <div class="flex flex-col gap-y-2 p-4">
+        <h3 class="truncate text-base font-semibold text-white">{{ characterInfos().name }}</h3>
+
+        <p class="flex items-center gap-x-2 text-xs font-medium capitalize" [class]="statusColor()">
+            <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+            {{ characterInfos().status }}
+        </p>
+
+        <p class="truncate text-xs text-slate-400">{{ speciesLabel() }}</p>
+    </div>
+</div>

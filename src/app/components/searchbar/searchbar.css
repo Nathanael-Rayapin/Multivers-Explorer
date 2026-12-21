@@ -1,0 +1,23 @@
+:host {
+    width: 100%;
+}
+
+.searchbar-container {
+    background-color: var(--panel);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    color: var(--color-white);
+    height: 56px;
+
+    &:focus-within {
+        border-color: transparent;
+    }
+
+    input {
+        outline: none;
+    }
+
+    input::placeholder {
+        color: var(--border);
+    }
+}

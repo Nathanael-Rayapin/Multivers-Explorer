@@ -1,0 +1,69 @@
+:host {
+    display: block;
+}
+
+.character-preview-container {
+    border-radius: calc(var(--radius) * 1.8);
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+
+    .preview-top {
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background-color: var(--glow, #7dd3fc);
+            filter: blur(56px);
+            opacity: 0.4;
+        }
+
+        .preview-avatar {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 128px;
+            height: 128px;
+            object-fit: cover;
+            z-index: 1;
+        }
+    }
+
+    .preview-badge {
+        background-color: color-mix(in oklab, black 45%, transparent);
+        border: 1px solid var(--border);
+        color: var(--color-white);
+    }
+
+    .preview-details {
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) * 1.4);
+    }
+
+    .preview-detail-row+.preview-detail-row {
+        border-top: 1px solid var(--border);
+    }
+
+    .favorite-cta {
+        background-color: var(--accent);
+        color: var(--panel);
+        cursor: pointer;
+        transition: filter 150ms ease;
+
+        &:hover {
+            filter: brightness(1.1);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+    }
+}

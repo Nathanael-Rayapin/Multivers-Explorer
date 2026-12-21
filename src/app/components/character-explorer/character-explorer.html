@@ -1,0 +1,14 @@
+<div class="character-explorer-container flex gap-x-4 px-8 mt-6">
+    @if (charactersResource.hasValue()) {
+        <app-character-list class="flex-1 min-w-0" [page]="charactersResource.value()"
+            (characterSelected)="selectedCharacter.set($event)" />
+    @if (selectedCharacter(); as character) {
+        <app-character-preview class="w-1/4 shrink-0" [character]="character" />
+    }
+    } @else if (charactersResource.error()) {
+        <p>Something went wrong.</p>
+        <button type="button" (click)="charactersResource.reload()">Retry</button>
+    } @else if (charactersResource.isLoading()) {
+        <p>Loading…</p>
+    }
+</div>

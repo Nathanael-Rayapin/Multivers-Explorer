@@ -1,0 +1,25 @@
+.filters-container {
+    height: 38px;
+
+    .filter-btn {
+        height: 38px;
+        background-color: var(--panel);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        color: var(--border);
+        height: 38px;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--color-white);
+            border: 1px solid var(--muted);
+        }
+    }
+
+    .filter-btn.active {
+        background: var(--background);
+        border: 1px solid var(--panel);
+        color: var(--panel);
+        cursor: default;
+    }
+}
